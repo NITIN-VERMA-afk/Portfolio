@@ -7,6 +7,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ExternalLink, Github, Code, Zap } from "lucide-react";
 
+type ProjectCategory = "SaaS" | "Tool" | "Client" | "Experiment";
+
 interface ProjectData {
   id: number;
   title: string;
@@ -16,47 +18,59 @@ interface ProjectData {
   project: string;
   github?: string;
   featured?: boolean;
+  category?: ProjectCategory;
 }
+
+const categoryColors: Record<ProjectCategory, string> = {
+  SaaS: "bg-emerald-500/90 text-emerald-900",
+  Tool: "bg-violet-500/90 text-violet-900",
+  Client: "bg-amber-500/90 text-amber-900",
+  Experiment: "bg-slate-500/90 text-slate-900",
+};
 
 const ProjectData: ProjectData[] = [
   {
     id: 1,
+    title: "NameMyFile",
+    detail: "AI file renamer that reads PDFs, images, and text files and suggests clean, descriptive names.",
+    tech: "NEXT JS • TAILWIND • TYPESCRIPT • OPENAI",
+    img: "/img/namemyfile.png",
+    project: "https://www.namemyfile.online/",
+    featured: true,
+    category: "SaaS",
+  },
+  {
+    id: 2,
+    title: "Ecosync",
+    detail: "AWS cost optimization & carbon tracking SaaS. Currently in beta.",
+    tech: "NEXT JS • TAILWIND • TYPESCRIPT",
+    img: "/img/ecosync.png",
+    project: "https://ecosync-mu.vercel.app",
+    github: "https://github.com/NITIN-VERMA-afk/ecosync",
+    featured: true,
+    category: "SaaS",
+  },
+  {
+    id: 3,
     title: "pitch-pilot-ai",
     detail: "Let us help you analyze and refine your startup pitch",
     tech: "NEXT JS • TAILWIND • TYPESCRIPT",
     img: "/img/stock.png",
     project: "https://pitch-pilot-ai.vercel.app",
     github: "https://github.com/NITIN-VERMA-afk/PitchPilot-AI",
-    featured: true
+    featured: true,
+    category: "SaaS",
   },
   {
-    id: 2,
+    id: 4,
     title: "stock-scope",
     detail: "analyze us stocks from 1 place",
     tech: "NEXT JS • TAILWIND • TYPESCRIPT",
     img: "/img/ananlyse.png",
     project: "https://stock-scope.vercel.app",
     github: "https://github.com/NITIN-VERMA-afk/StockScope",
-    featured: true
-  },
-  {
-    id: 3,
-    title: "Ecosync",
-    detail: "Let us help you reduce your carbon footprint with intelligent tracking and sustainable recommendations.",
-    tech: "NEXT JS • TAILWIND • TYPESCRIPT",
-    img: "/img/logo.jpg",
-    project: "https://ecosync-mu.vercel.app",
-    github: "https://github.com/NITIN-VERMA-afk/ecosync",
-    featured: true
-  },
-  {
-    id: 4,
-    title: "Pokepedia",
-    detail: "A comprehensive Pokémon search app with detailed stats, abilities, and evolution chains.",
-    tech: "MERN • REDUX • POKEMON API",
-    img: "/img/pokemon.jpg",
-    project: "https://pokemon-virid-five.vercel.app",
-    github: "https://github.com/NITIN-VERMA-afk/pokemon"
+    featured: true,
+    category: "Tool",
   },
   {
     id: 5,
@@ -65,16 +79,46 @@ const ProjectData: ProjectData[] = [
     tech: "NEXT JS • FRAMER MOTION • SANITY",
     img: "/img/jmj.png",
     project: "https://jmjstudio.vercel.app",
-    github: "https://github.com/NITIN-VERMA-afk/jmjstudio"
+    github: "https://github.com/NITIN-VERMA-afk/jmjstudio",
+    category: "Client",
+  },
+  {
+    id: 8,
+    title: "NexaGrowth",
+    detail: "Business growth agency site with services, pricing, client stories, and testimonials — built to convert visitors into leads.",
+    tech: "NEXT JS • TAILWIND • TYPESCRIPT",
+    img: "/img/nexa.png",
+    project: "https://nexa-growth-eight.vercel.app/",
+    category: "Client",
+  },
+  {
+    id: 9,
+    title: "FlowMetrics",
+    detail: "Analytics and growth platform landing page with dashboard showcase, pricing tiers, testimonials, and AI-powered business insights.",
+    tech: "NEXT JS • TAILWIND • TYPESCRIPT",
+    img: "/img/flow.png",
+    project: "https://flowmatrix.vercel.app/",
+    category: "Client",
   },
   {
     id: 6,
+    title: "Pokepedia",
+    detail: "A comprehensive Pokémon search app with detailed stats, abilities, and evolution chains.",
+    tech: "MERN • REDUX • POKEMON API",
+    img: "/img/pokemon.jpg",
+    project: "https://pokemon-virid-five.vercel.app",
+    github: "https://github.com/NITIN-VERMA-afk/pokemon",
+    category: "Experiment",
+  },
+  {
+    id: 7,
     title: "FitQuest",
     detail: "A comprehensive fitness app with workout tracking, nutrition planning, and progress analytics.",
     tech: "MERN • SOCKET.IO • CHART.JS",
     img: "/img/gym.jpg",
     project: "https://github.com/NITIN-VERMA-afk/FitQuest",
-    github: "https://github.com/NITIN-VERMA-afk/FitQuest"
+    github: "https://github.com/NITIN-VERMA-afk/FitQuest",
+    category: "Tool",
   },
 ];
 
@@ -92,36 +136,37 @@ const Portfolio: React.FC = () => {
     }
   }, [page, isAutoPlaying]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") paginate(-1);
+      else if (e.key === "ArrowRight") paginate(1);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const paginate = (newDirection: number) => {
-    setPage([page + newDirection, newDirection]);
-    setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 10000);
+    setPage(([currentPage]) => [currentPage + newDirection, newDirection]);
   };
 
   const projectIndex = ((page % ProjectData.length) + ProjectData.length) % ProjectData.length;
   const currentProject = ProjectData[projectIndex];
 
   const variants = {
-    enter: (direction: number) => ({
-      x: direction > 0 ? 1000 : -1000,
+    enter: () => ({
       opacity: 0,
-      scale: 0.8,
-      rotateY: direction > 0 ? 45 : -45
+      scale: 0.96,
     }),
     center: {
       zIndex: 1,
-      x: 0,
       opacity: 1,
       scale: 1,
-      rotateY: 0
     },
-    exit: (direction: number) => ({
+    exit: () => ({
       zIndex: 0,
-      x: direction < 0 ? 1000 : -1000,
       opacity: 0,
-      scale: 0.8,
-      rotateY: direction < 0 ? 45 : -45
-    })
+      scale: 0.96,
+    }),
   };
 
   const techStack = currentProject.tech.split(" • ");
@@ -138,15 +183,15 @@ const Portfolio: React.FC = () => {
       <motion.div
         id="portfolio"
         className="relative z-10 pt-16 sm:pt-20 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.35 }}
       >
         {/* Header Section - Responsive text sizing */}
         <motion.div
-          initial={{ y: -50, opacity: 0 }}
+          initial={false}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.35, delay: 0.05 }}
           className="text-center mb-12 sm:mb-16"
         >
           <motion.div
@@ -156,7 +201,7 @@ const Portfolio: React.FC = () => {
             <Code className="w-4 h-4 sm:w-5 sm:h-5 text-blue-200" />
             <span className="text-blue-100 font-medium text-sm sm:text-base">Featured Work</span>
           </motion.div>
-          <h1 className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-4 sm:mb-6 text-white px-2">
+          <h1 className="font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-4 sm:mb-6 text-white px-2">
             Portfolio
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed px-4">
@@ -165,8 +210,12 @@ const Portfolio: React.FC = () => {
         </motion.div>
 
         {/* Project Showcase - Responsive height and padding */}
-        <div className="relative max-w-7xl mx-auto px-2 sm:px-0">
-          <div className="relative h-auto min-h-[500px] sm:h-[600px] lg:h-[500px] overflow-hidden rounded-2xl sm:rounded-3xl bg-blue-800/30 backdrop-blur-xl border border-blue-400/30 shadow-2xl">
+        <div className="relative mx-auto max-w-7xl w-full">
+          <div
+            className="relative h-auto min-h-[500px] sm:h-[600px] lg:h-[500px] overflow-hidden rounded-2xl sm:rounded-3xl bg-blue-800/30 backdrop-blur-xl border border-blue-400/30 shadow-2xl"
+            onMouseEnter={() => setIsAutoPlaying(false)}
+            onMouseLeave={() => setIsAutoPlaying(true)}
+          >
             <AnimatePresence initial={false} custom={direction}>
               <motion.div
                 key={page}
@@ -176,17 +225,15 @@ const Portfolio: React.FC = () => {
                 animate="center"
                 exit="exit"
                 transition={{
-                  x: { type: "spring", stiffness: 300, damping: 30 },
-                  opacity: { duration: 0.3 },
-                  scale: { duration: 0.3 },
-                  rotateY: { duration: 0.3 }
+                  opacity: { duration: 0.35 },
+                  scale: { duration: 0.35 },
                 }}
                 className="absolute w-full h-full p-4 sm:p-6 md:p-8 lg:p-12"
               >
-                <div className="flex flex-col lg:flex-row items-center justify-between h-full gap-6 sm:gap-8">
-                  {/* Project Image - Better responsive sizing */}
+                <div className="flex flex-col md:flex-row items-center justify-between h-full gap-6 sm:gap-8">
+                  {/* Project Image */}
                   <motion.div 
-                    className="w-full lg:w-1/2 relative group"
+                    className="w-full md:w-1/2 relative group min-w-0"
                     whileHover={{ scale: 1.02 }}
                     transition={{ duration: 0.3 }}
                   >
@@ -199,23 +246,33 @@ const Portfolio: React.FC = () => {
                         className="w-full h-48 sm:h-64 md:h-72 lg:h-80 object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      {currentProject.featured && (
-                        <div className="absolute top-3 sm:top-4 left-3 sm:left-4 flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 bg-yellow-500/90 backdrop-blur-sm rounded-full">
-                          <Zap className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-900" />
-                          <span className="text-yellow-900 font-semibold text-xs sm:text-sm">Featured</span>
-                        </div>
-                      )}
+                      <div className="absolute top-3 sm:top-4 left-3 sm:left-4 flex items-center gap-1.5 sm:gap-2">
+                        {currentProject.featured && (
+                          <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 bg-yellow-500/90 backdrop-blur-sm rounded-full">
+                            <Zap className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-900" />
+                            <span className="text-yellow-900 font-semibold text-xs sm:text-sm">Featured</span>
+                          </div>
+                        )}
+                        {currentProject.category && (
+                          <span className={`px-2 sm:px-3 py-1 backdrop-blur-sm rounded-full font-semibold text-xs sm:text-sm ${categoryColors[currentProject.category]}`}>
+                            {currentProject.category}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </motion.div>
 
                   {/* Project Details - Better responsive spacing */}
-                  <div className="w-full lg:w-1/2 space-y-4 sm:space-y-6">
+                  <div className="w-full md:w-1/2 space-y-4 sm:space-y-6 min-w-0">
                     <motion.div
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.2 }}
                     >
-                      <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 text-white leading-tight">
+                      <p className="text-blue-300 text-sm font-mono tracking-widest mb-2">
+                        {String(projectIndex + 1).padStart(2, "0")} / {String(ProjectData.length).padStart(2, "0")}
+                      </p>
+                      <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4 text-white leading-tight break-words">
                         {currentProject.title}
                       </h2>
                       <p className="text-blue-100 text-sm sm:text-base lg:text-lg leading-relaxed mb-4 sm:mb-6">
@@ -248,14 +305,20 @@ const Portfolio: React.FC = () => {
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.4 }}
-                      className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4"
+                      className="flex flex-wrap gap-2 pt-2 sm:pt-4"
                     >
-                      <Button asChild className="bg-blue-500 hover:bg-blue-600 border-0 shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto">
-                        <Link href={currentProject.project} target="_blank" className="flex items-center justify-center gap-2 py-3 sm:py-2">
-                          <ExternalLink className="w-4 h-4" />
-                          <span className="text-sm sm:text-base">View Live</span>
-                        </Link>
-                      </Button>
+                      {currentProject.project === currentProject.github ? (
+                        <Button disabled className="bg-blue-500 border-0 shadow-lg w-full sm:w-auto opacity-50 cursor-not-allowed">
+                          <span className="text-sm sm:text-base">No live demo</span>
+                        </Button>
+                      ) : (
+                        <Button asChild className="bg-blue-500 hover:bg-blue-600 border-0 shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto">
+                          <Link href={currentProject.project} target="_blank" className="flex items-center justify-center gap-2 py-3 sm:py-2">
+                            <ExternalLink className="w-4 h-4" />
+                            <span className="text-sm sm:text-base">View Live</span>
+                          </Link>
+                        </Button>
+                      )}
                       {currentProject.github && (
                         <Button asChild variant="outline" className="border-blue-400 bg-blue-800/30 hover:bg-blue-700/40 text-white hover:text-white w-full sm:w-auto">
                           <Link href={currentProject.github} target="_blank" className="flex items-center justify-center gap-2 py-3 sm:py-2">
@@ -310,9 +373,9 @@ const Portfolio: React.FC = () => {
         {/* Call to Action - Better mobile button */}
         <motion.div
           className="text-center mt-12 sm:mt-16 px-4"
-          initial={{ y: 50, opacity: 0 }}
+          initial={false}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.35, delay: 0.1 }}
         >
           <Button asChild className="bg-blue-700 hover:bg-blue-800 text-white border-0 px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto max-w-xs sm:max-w-none">
             <Link href="https://github.com/NITIN-VERMA-afk" target="_blank" className="flex items-center justify-center gap-2 sm:gap-3">

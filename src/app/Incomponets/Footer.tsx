@@ -3,56 +3,75 @@ import { FaLinkedin } from "react-icons/fa6";
 import { FaGithub } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaInstagram } from "react-icons/fa";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import Link from "next/link"
+import SiteLogo from "@/app/Incomponets/SiteLogo";
+import Link from "next/link";
 
 const icons = [
   {
     id: 1,
-    icon: <FaLinkedin />,
-    url:"https://www.linkedin.com/in/nitin-verma-7978b51b8/"
+    icon: <FaLinkedin size={20} />,
+    url: "https://www.linkedin.com/in/nitin-verma-7978b51b8/",
+    label: "LinkedIn",
   },
   {
     id: 2,
-    icon: <FaGithub />,
-    url:"https://github.com/NITIN-VERMA-afk"
+    icon: <FaGithub size={20} />,
+    url: "https://github.com/NITIN-VERMA-afk",
+    label: "GitHub",
   },
   {
     id: 3,
-    icon: <FaXTwitter />,
-    url:"https://twitter.com/RAJPUT_NITIN_V"
+    icon: <FaXTwitter size={20} />,
+    url: "https://x.com/RAJPUT_NITIN_V",
+    label: "X / Twitter",
   },
   {
     id: 4,
-    icon: <FaInstagram />,
-    url:"https://www.instagram.com/coder_s_nest/"
+    icon: <FaInstagram size={20} />,
+    url: "https://www.instagram.com/coder_s_nest/",
+    label: "Instagram",
   },
 ];
 
 const Footer = () => {
   return (
-    <div className=" flex flex-col justify-center items-center gap-4  rounded bg-blue-600 p-6">
-      <div>
-        <p>
-        <Avatar>
-  <AvatarImage src="/img/my_pic.jpg" />
-  <AvatarFallback>nv</AvatarFallback>
-</Avatar>
+    <footer className="w-full rounded bg-blue-600 px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
+      <div className="container mx-auto flex flex-col items-center gap-4 sm:gap-6 md:flex-row md:items-center md:justify-between">
+        {/* Logo */}
+        <div className="shrink-0">
+          <SiteLogo size={48} />
+        </div>
+
+        {/* Copyright */}
+        <p className="order-3 text-center text-sm text-white sm:text-base md:order-none md:flex-1 md:px-4">
+          &copy; 2024 Nitin Verma. All rights reserved.
         </p>
+
+        {/* Social Icons */}
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:justify-end">
+          {icons.map((item) => (
+            <Link
+              key={item.id}
+              href={item.url}
+              aria-label={item.label}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                flex h-10 w-10 items-center justify-center rounded
+                border border-gray-300
+                bg-gradient-to-r from-blue-500 to-blue-600
+                text-white
+                transition-all duration-200
+                hover:scale-110 hover:from-white hover:to-purple-400 hover:text-blue-700
+                sm:h-12 sm:w-12
+              "
+            >
+              {item.icon}
+            </Link>
+          ))}
+        </div>
       </div>
-      <div>
-      <p className="text-white">&copy; 2024 Nitin Verma. All rights reserved.</p>
-      </div>
-      <div className="flex gap-4 ">
-        {icons.map((item) => (
-          <div className="w-12 h-12 border border-gray-300 bg-gradient-to-br from-blue-600 to-blue-500 rounded flex justify-center items-center" key={item.id}>
-            <ul  className="w-12 h-12 border bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-100 hover:to-purple-500 transition-colors rounded flex justify-center items-center">
-              <li className={` hover:to-purple-500 transition-colors`}> <Link href={item.url}> {item.icon}</Link>   </li>
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
+    </footer>
   );
 };
 

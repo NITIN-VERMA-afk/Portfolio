@@ -8,11 +8,10 @@ import {
   FaHandsHelping,
   FaGithub,
   FaLinkedin,
-  FaTwitter,
 } from "react-icons/fa";
-import { FaRegHandPeace } from "react-icons/fa6";
+import { FaRegHandPeace, FaXTwitter } from "react-icons/fa6";
 import { ArrowDown, Code, Sparkles, Zap } from "lucide-react";
-import { Twitter } from "lucide-react";
+import { fadeInItemVariants, fadeInVariants } from "@/lib/motion";
 
 const Home = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -30,25 +29,8 @@ const Home = () => {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  };
+  const containerVariants = fadeInVariants;
+  const itemVariants = fadeInItemVariants;
 
   const floatAnimation = {
     y: [-10, 10, -10],
@@ -63,7 +45,8 @@ const Home = () => {
   const DeveloperSVG = () => (
     <svg
       viewBox="0 0 500 500"
-      className="w-full h-auto max-w-full"
+      className="w-full h-auto max-w-full overflow-hidden"
+      overflow="hidden"
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* Background Circle */}
@@ -212,6 +195,7 @@ const Home = () => {
 
       {/* Floating Code Symbols */}
       <motion.g
+        style={{ transformOrigin: "250px 250px" }}
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       >
@@ -281,22 +265,12 @@ const Home = () => {
 
       {/* Binary Code Background */}
       <g fill="#3b82f6" opacity="0.1" fontSize="12" fontFamily="monospace">
-        <motion.text
-          x="30"
-          y="200"
-          animate={{ x: [30, 470, 30] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-        >
+        <text x="30" y="200">
           01001000 01100101 01101100 01101100 01101111
-        </motion.text>
-        <motion.text
-          x="470"
-          y="350"
-          animate={{ x: [470, 30, 470] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-        >
+        </text>
+        <text x="30" y="350">
           01010111 01101111 01110010 01101100 01100100
-        </motion.text>
+        </text>
       </g>
 
       {/* WiFi Signal */}
@@ -425,7 +399,7 @@ const Home = () => {
   return (
     <div
       id="home"
-      className="min-h-screen w-full relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600"
+      className="min-h-[100dvh] w-full max-w-full relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 isolate"
     >
       {/* Animated Background Elements - Responsive positioning */}
       <div className="absolute inset-0 overflow-hidden">
@@ -446,14 +420,14 @@ const Home = () => {
           transition={{ type: "spring", stiffness: 30, damping: 20 }}
         />
         <motion.div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-[600px] sm:h-[600px] bg-cyan-400/5 rounded-full blur-3xl"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-96 sm:h-96 bg-cyan-400/5 rounded-full blur-3xl"
+          animate={{ opacity: [0.4, 0.7, 0.4] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
 
-      {/* Floating Elements - Hidden on very small screens */}
-      <div className="absolute inset-0 pointer-events-none hidden sm:block">
+      {/* Floating Elements - Hidden on mobile */}
+      <div className="absolute inset-0 pointer-events-none hidden md:block overflow-hidden">
         <motion.div
           className="absolute top-1/4 left-1/4 text-blue-300/20"
           animate={floatAnimation}
@@ -482,13 +456,13 @@ const Home = () => {
 
       {/* Main Content - Improved responsive spacing */}
       <motion.div
-        className="relative z-10 min-h-screen px-4 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-12 xl:py-24 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 xl:gap-20"
+        className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-12 xl:py-24 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 xl:gap-20"
         variants={containerVariants}
-        initial="hidden"
+        initial={false}
         animate="visible"
       >
         {/* Text Content - Better responsive handling */}
-        <div className="flex-1 flex flex-col items-center lg:items-start gap-4 sm:gap-6 text-center lg:text-left max-w-full lg:max-w-2xl">
+        <div className="flex-1 flex flex-col items-center md:items-start gap-4 sm:gap-6 text-center md:text-left max-w-full md:max-w-2xl w-full min-w-0">
           <motion.div variants={itemVariants} className="space-y-2">
             <motion.div
               className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 bg-blue-500/20 backdrop-blur-sm rounded-full border border-blue-400/30 mb-2 sm:mb-4"
@@ -509,7 +483,7 @@ const Home = () => {
           </motion.div>
 
           <motion.h1
-            className="font-bold text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight max-w-full"
+            className="font-bold text-white text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-tight max-w-full"
             variants={itemVariants}
           >
             <span className="bg-gradient-to-r from-white via-blue-100 to-cyan-200 bg-clip-text text-transparent break-words">
@@ -528,7 +502,7 @@ const Home = () => {
             variants={itemVariants}
             className="space-y-3 sm:space-y-4 max-w-full"
           >
-            <h2 className="font-bold text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight">
+            <h2 className="font-bold text-white text-base sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl leading-tight break-words">
               <span className="text-blue-200">Building</span>{" "}
               <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 products
@@ -538,7 +512,7 @@ const Home = () => {
                 brands
               </span>
             </h2>
-            <p className="text-blue-100 text-base sm:text-lg lg:text-xl leading-relaxed max-w-full lg:max-w-xl">
+            <p className="text-blue-100 text-sm sm:text-base lg:text-lg leading-relaxed max-w-sm mx-auto text-center md:max-w-xl md:mx-0 break-words">
               Full-stack developer passionate about creating innovative digital
               experiences that make a difference. Let's bring your ideas to
               life!
@@ -548,9 +522,9 @@ const Home = () => {
           {/* Social Links - Responsive sizing */}
           <motion.div
             variants={itemVariants}
-            className="flex items-center gap-3 sm:gap-4 mt-4 sm:mt-6"
+            className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-4 sm:mt-6 w-full md:justify-start"
           >
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center justify-center gap-4">
               {[
                 {
                   icon: FaGithub,
@@ -559,7 +533,7 @@ const Home = () => {
                 },
                 { icon: FaLinkedin, href: "https://www.linkedin.com/in/nitin-verma-7978b51b8", label: "LinkedIn" },
                 {
-                  icon: Twitter,
+                  icon: FaXTwitter,
                   href: "https://x.com/RAJPUT_NITIN_V",
                   label: "X",
                 },
@@ -582,7 +556,7 @@ const Home = () => {
 
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 md:mt-8 w-full sm:w-auto"
           >
             <Button
               asChild
@@ -623,17 +597,17 @@ const Home = () => {
         </div>
 
         <motion.div
-          className="flex-1 w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl"
+          className="flex-1 w-full max-w-sm mx-auto md:max-w-none min-w-0"
           variants={itemVariants}
         >
           <motion.div
-            className="relative w-full"
+            className="relative w-full p-3 sm:p-4"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-2xl sm:rounded-3xl blur-xl sm:blur-2xl"></div>
-            <div className="absolute -top-3 -right-3 sm:-top-6 sm:-right-6 w-16 h-16 sm:w-24 sm:h-24 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full opacity-20 blur-lg sm:blur-xl"></div>
-            <div className="absolute -bottom-3 -left-3 sm:-bottom-6 sm:-left-6 w-20 h-20 sm:w-32 sm:h-32 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full opacity-20 blur-lg sm:blur-xl"></div>
+            <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-2xl sm:rounded-3xl blur-xl sm:blur-2xl hidden md:block"></div>
+            <div className="absolute -top-3 -right-3 sm:-top-6 sm:-right-6 w-16 h-16 sm:w-24 sm:h-24 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full opacity-20 blur-lg sm:blur-xl hidden md:block"></div>
+            <div className="absolute -bottom-3 -left-3 sm:-bottom-6 sm:-left-6 w-20 h-20 sm:w-32 sm:h-32 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full opacity-20 blur-lg sm:blur-xl hidden md:block"></div>
 
             <motion.div
               className="relative z-10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl border-2 border-blue-400/20 bg-gradient-to-br from-slate-900/50 to-slate-800/50 backdrop-blur-sm p-3 sm:p-6"
@@ -645,11 +619,11 @@ const Home = () => {
             </motion.div>
 
             <motion.div
-              className="absolute -bottom-2 -right-2 sm:-bottom-4 sm:-right-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg border-2 border-white/20 backdrop-blur-sm z-20"
-              initial={{ scale: 0, rotate: -180 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ delay: 1.2, duration: 0.5, type: "spring" }}
-              whileHover={{ scale: 1.1 }}
+              className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg border-2 border-white/20 backdrop-blur-sm z-20"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.2, duration: 0.5 }}
+              whileHover={{ scale: 1.05 }}
             >
               <span className="font-semibold text-xs sm:text-sm">
                 Available
@@ -660,9 +634,9 @@ const Home = () => {
       </motion.div>
 
       <motion.div
-        className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20 hidden sm:block"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 hidden sm:block"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 0.8 }}
       >
         <motion.div

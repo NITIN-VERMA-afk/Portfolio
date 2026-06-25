@@ -59,28 +59,27 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 bg-blue-400 px-4 sm:px-6 lg:px-12">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center text-white mb-12">
+    <section id="contact" className="py-16 bg-blue-600 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto w-full">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-white mb-8 sm:mb-12">
           Get in Touch
         </h2>
-        <div className="flex flex-col lg:flex-row gap-12">
-          {/* Left: Contact Info */}
-          <div className="w-full lg:w-1/2">
-            <div className="bg-blue-600 rounded-xl shadow-lg p-6 sm:p-8">
-              <h3 className="text-xl sm:text-2xl font-semibold text-white mb-6">Contact Information</h3>
-              <p className="text-white mb-8 text-sm sm:text-base">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="w-full min-w-0">
+            <div className="bg-blue-600 rounded-xl shadow-lg p-6 sm:p-8 h-full">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-white mb-6 break-words">Contact Information</h3>
+              <p className="text-white mb-8 text-sm sm:text-base break-words">
                 I&apos;m here to assist you with your web development needs. Whether you&apos;re looking to create a new website, enhance an existing one, or bring a unique project to life — let&apos;s discuss how we can work together.
               </p>
               <ul className="space-y-6">
                 {contactDetails.map(({ icon: Icon, label, value }, index) => (
-                  <li key={index} className="flex items-center">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                  <li key={index} className="flex items-start gap-3">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-blue-100 rounded-full flex items-center justify-center">
                       <Icon className="text-blue-500 text-lg sm:text-xl" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="text-sm text-white">{label}</p>
-                      <p className="font-medium text-white text-sm sm:text-base">{value}</p>
+                      <p className="font-medium text-white text-sm sm:text-base break-all">{value}</p>
                     </div>
                   </li>
                 ))}
@@ -88,21 +87,19 @@ const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Contact Form */}
-          <div className="w-full lg:w-1/2">
-            <form onSubmit={handleSubmit(onSubmit)} className="bg-blue-600 rounded-xl shadow-lg p-6 sm:p-8 space-y-4">
-              <h3 className="text-xl sm:text-2xl font-semibold text-white mb-4">Send a Message</h3>
+          <div className="w-full min-w-0">
+            <form onSubmit={handleSubmit(onSubmit)} className="bg-blue-600 rounded-xl shadow-lg p-6 sm:p-8 space-y-4 h-full">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-white mb-4 break-words">Send a Message</h3>
 
-              {/* Input Fields */}
               {[
                 { name: "name", label: "Your Name", type: "text" },
                 { name: "email", label: "Your Email", type: "email" },
                 { name: "subject", label: "Subject", type: "text" },
               ].map((field) => (
-                <div key={field.name}>
+                <div key={field.name} className="w-full">
                   <Input
                     {...register(field.name as keyof ContactFormValues)}
-                    className="w-full text-white placeholder-white bg-blue-500 border border-blue-300 focus:ring-2 focus:ring-white"
+                    className="w-full text-white placeholder:text-white bg-blue-500 border border-blue-300 focus:ring-2 focus:ring-white"
                     type={field.type}
                     placeholder={field.label}
                   />
@@ -114,11 +111,10 @@ const Contact: React.FC = () => {
                 </div>
               ))}
 
-              {/* Message TextArea */}
-              <div>
+              <div className="w-full">
                 <Textarea
                   {...register("message")}
-                  className="w-full text-white placeholder-white bg-blue-500 border border-blue-300 focus:ring-2 focus:ring-white"
+                  className="w-full text-white placeholder:text-white bg-blue-500 border border-blue-300 focus:ring-2 focus:ring-white"
                   placeholder="Your Message"
                   rows={4}
                 />
@@ -127,7 +123,6 @@ const Contact: React.FC = () => {
                 )}
               </div>
 
-              {/* Submit Button */}
               <Button
                 type="submit"
                 className="w-full bg-blue-700 hover:bg-blue-800 text-white transition-colors"
