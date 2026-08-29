@@ -8,7 +8,7 @@ import Contact from "./pages/Contact";
 
 export default function Home() {
   return (
-    <div className="bg-blue-600 w-full overflow-x-hidden">
+    <div className="bg-blue-950 w-full overflow-x-hidden">
       <Landingpage />
       <Aboutme />
       <Portfolio />

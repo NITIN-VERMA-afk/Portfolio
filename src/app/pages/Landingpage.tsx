@@ -399,7 +399,7 @@ const Home = () => {
   return (
     <div
       id="home"
-      className="min-h-[100dvh] w-full max-w-full relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 isolate"
+      className="min-h-[100dvh] w-full max-w-full relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 isolate"
     >
       {/* Animated Background Elements - Responsive positioning */}
       <div className="absolute inset-0 overflow-hidden">

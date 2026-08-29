@@ -7,11 +7,11 @@ import { FaReact, FaNodeJs, FaJs, FaHtml5, FaCss3 } from "react-icons/fa";
 import { SiTypescript } from "react-icons/si";
 
 const cardClass =
-  "bg-blue-600 border border-white/10 ring-1 ring-inset ring-white/5 p-6 rounded-lg break-words";
+  "bg-blue-800 border border-white/10 ring-1 ring-inset ring-white/5 p-6 rounded-lg break-words";
 
 const AboutMe = () => {
   return (
-    <div id="about" className="bg-blue-600 text-white px-4 sm:px-6 lg:px-8 py-8">
+    <div id="about" className="bg-blue-900 text-white px-4 sm:px-6 lg:px-8 py-8">
       <div className="mx-auto max-w-7xl">
         <h1 className="text-xl sm:text-2xl font-bold mb-6 sm:mb-8">About me</h1>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

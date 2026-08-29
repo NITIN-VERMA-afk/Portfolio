@@ -177,7 +177,7 @@ const CertificateShowcase = () => {
   };
 
   return (
-    <section id="Certificates" className="w-full bg-blue-600">
+    <section id="Certificates" className="w-full bg-slate-900">
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         {/* Header */}
         <header className="mb-10 text-center sm:mb-12 md:mb-14">
@@ -208,12 +208,12 @@ const CertificateShowcase = () => {
             type="button"
             onClick={nextSlide}
             aria-label="Next certificate"
-            className="absolute right-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-blue-700/90 text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-blue-700 hover:shadow-xl sm:h-12 sm:w-12"
+            className="absolute right-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-700/90 text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-slate-700 hover:shadow-xl sm:h-12 sm:w-12"
           >
             <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
 
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-blue-500/40 shadow-[0_24px_64px_rgba(0,0,0,0.25)] backdrop-blur-xl">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-800/40 shadow-[0_24px_64px_rgba(0,0,0,0.25)] backdrop-blur-xl">
             <div
               className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${currentIndex * 100}%)` }}
@@ -228,7 +228,7 @@ const CertificateShowcase = () => {
                 >
                   <div className="flex flex-col lg:flex-row lg:min-h-[380px]">
                     {/* Left — certificate thumbnail */}
-                    <div className="flex items-center justify-center border-b border-white/10 bg-blue-600/20 p-6 sm:p-8 lg:w-[42%] lg:border-b-0 lg:border-r">
+                    <div className="flex items-center justify-center border-b border-white/10 bg-slate-800/20 p-6 sm:p-8 lg:w-[42%] lg:border-b-0 lg:border-r">
                       <div className="group relative w-full max-w-sm">
                         <div
                           className={cn(

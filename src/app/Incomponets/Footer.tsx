@@ -44,7 +44,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="order-3 text-center text-sm text-white sm:text-base md:order-none md:flex-1 md:px-4">
-          &copy; 2024 Nitin Verma. All rights reserved.
+          &copy; 2026 Nitin Verma. All rights reserved.
         </p>
 
         {/* Social Icons */}

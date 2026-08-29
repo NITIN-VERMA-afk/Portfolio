@@ -85,6 +85,6 @@ body {
     @apply border-border;
   }
   body {
-    @apply bg-blue-600 text-foreground;
+    @apply bg-blue-950 text-foreground;
   }
 }

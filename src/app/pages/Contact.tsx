@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { SITE_CONFIG } from "@/lib/config";
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters" }),
@@ -19,9 +20,9 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 const contactDetails = [
-  { icon: FaPhoneAlt, label: "Phone", value: "+91 90153 08881" },
-  { icon: FaEnvelope, label: "Email", value: "nitinvermanv61506@gmail.com" },
-  { icon: FaMapMarkerAlt, label: "Location", value: "Bilaspur, H.P., India" },
+  { icon: FaPhoneAlt, label: "Phone", value: SITE_CONFIG.personal.phone },
+  { icon: FaEnvelope, label: "Email", value: SITE_CONFIG.personal.email },
+  { icon: FaMapMarkerAlt, label: "Location", value: SITE_CONFIG.personal.location },
 ];
 
 const Contact: React.FC = () => {
@@ -59,14 +60,14 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 bg-blue-600 px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-16 bg-slate-950 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto w-full">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-white mb-8 sm:mb-12">
           Get in Touch
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="w-full min-w-0">
-            <div className="bg-blue-600 rounded-xl shadow-lg p-6 sm:p-8 h-full">
+            <div className="bg-slate-900 rounded-xl shadow-lg p-6 sm:p-8 h-full">
               <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-white mb-6 break-words">Contact Information</h3>
               <p className="text-white mb-8 text-sm sm:text-base break-words">
                 I&apos;m here to assist you with your web development needs. Whether you&apos;re looking to create a new website, enhance an existing one, or bring a unique project to life — let&apos;s discuss how we can work together.
@@ -88,7 +89,7 @@ const Contact: React.FC = () => {
           </div>
 
           <div className="w-full min-w-0">
-            <form onSubmit={handleSubmit(onSubmit)} className="bg-blue-600 rounded-xl shadow-lg p-6 sm:p-8 space-y-4 h-full">
+            <form onSubmit={handleSubmit(onSubmit)} className="bg-slate-900 rounded-xl shadow-lg p-6 sm:p-8 space-y-4 h-full">
               <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-white mb-4 break-words">Send a Message</h3>
 
               {[
@@ -99,7 +100,7 @@ const Contact: React.FC = () => {
                 <div key={field.name} className="w-full">
                   <Input
                     {...register(field.name as keyof ContactFormValues)}
-                    className="w-full text-white placeholder:text-white bg-blue-500 border border-blue-300 focus:ring-2 focus:ring-white"
+                    className="w-full text-white placeholder:text-gray-300 bg-slate-800 border border-slate-700 focus:ring-2 focus:ring-white"
                     type={field.type}
                     placeholder={field.label}
                   />
@@ -114,7 +115,7 @@ const Contact: React.FC = () => {
               <div className="w-full">
                 <Textarea
                   {...register("message")}
-                  className="w-full text-white placeholder:text-white bg-blue-500 border border-blue-300 focus:ring-2 focus:ring-white"
+                  className="w-full text-white placeholder:text-gray-300 bg-slate-800 border border-slate-700 focus:ring-2 focus:ring-white"
                   placeholder="Your Message"
                   rows={4}
                 />

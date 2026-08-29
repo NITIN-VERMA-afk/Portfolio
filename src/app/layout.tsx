@@ -5,6 +5,7 @@ import { cn } from "../lib/utils";
 import "./globals.css";
 import Footer from "./Incomponets/Footer";
 import Navbar from "./Incomponets/Navbar";
+import FloatingWhatsApp from "./Incomponets/FloatingWhatsApp";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -42,13 +43,14 @@ export default function RootLayout({
     <html className="scroll-smooth" lang="en">
       <body
         className={cn(
-          "min-h-screen overflow-x-hidden bg-blue-600 font-sans antialiased",
+          "min-h-screen overflow-x-hidden bg-blue-950 font-sans antialiased",
           fontSans.variable
         )}
       >
         <Navbar />
         <main className="overflow-x-hidden">{children}</main>
         <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

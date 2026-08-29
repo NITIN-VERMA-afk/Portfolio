@@ -46,7 +46,6 @@ const ProjectData: ProjectData[] = [
     tech: "NEXT JS • TAILWIND • TYPESCRIPT",
     img: "/img/ecosync.png",
     project: "https://ecosync-mu.vercel.app",
-    github: "https://github.com/NITIN-VERMA-afk/ecosync",
     featured: true,
     category: "SaaS",
   },
@@ -172,7 +171,7 @@ const Portfolio: React.FC = () => {
   const techStack = currentProject.tech.split(" • ");
 
   return (
-    <div className="min-h-screen bg-blue-600 relative overflow-hidden">
+    <div className="min-h-screen bg-blue-950 relative overflow-hidden">
       {/* Animated background elements - Responsive sizes */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-20 sm:-top-40 -right-20 sm:-right-40 w-40 h-40 sm:w-80 sm:h-80 bg-blue-400/20 rounded-full blur-3xl animate-pulse"></div>
@@ -212,7 +211,7 @@ const Portfolio: React.FC = () => {
         {/* Project Showcase - Responsive height and padding */}
         <div className="relative mx-auto max-w-7xl w-full">
           <div
-            className="relative h-auto min-h-[500px] sm:h-[600px] lg:h-[500px] overflow-hidden rounded-2xl sm:rounded-3xl bg-blue-800/30 backdrop-blur-xl border border-blue-400/30 shadow-2xl"
+            className="relative h-auto min-h-[500px] sm:h-[600px] lg:h-[500px] overflow-hidden rounded-2xl sm:rounded-3xl bg-blue-900/60 backdrop-blur-xl border border-blue-400/30 shadow-2xl"
             onMouseEnter={() => setIsAutoPlaying(false)}
             onMouseLeave={() => setIsAutoPlaying(true)}
           >
